@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>شاشة المكتب - تجربة</title>
+<style type="text/css">
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  background: #f4f1ea;
+  color: #1f2733;
+  font-family: Tahoma, Arial, "Droid Arabic Naskh", sans-serif;
+  -webkit-text-size-adjust: none;
+}
+.page { width: 100%; min-height: 100%; position: relative; }
+
+.top {
+  background: #1f2733;
+  color: #ffffff;
+  padding: 24px 44px 20px 44px;
+}
+.clock {
+  float: right;
+  white-space: nowrap;
+  font-size: 116px;
+  line-height: 1;
+  font-weight: bold;
+  letter-spacing: 1px;
+  text-align: right;
+}
+.headside {
+  float: left;
+  width: 42%;
+  text-align: left;
+  padding-top: 16px;
+}
+.date {
+  font-size: 32px;
+  line-height: 1.3;
+  color: #ffffff;
+}
+.tag {
+  font-size: 17px;
+  color: #c9a227;
+  margin-top: 12px;
+  letter-spacing: 1px;
+}
+.clear { clear: both; height: 0; overflow: hidden; }
+
+.what {
+  background: #ffffff;
+  border-bottom: 3px solid #c9a227;
+  padding: 18px 44px;
+  font-size: 22px;
+  line-height: 1.5;
+  color: #3b4654;
+}
+.what b { color: #1f2733; }
+
+.body { padding: 24px 44px 80px 44px; }
+
+.col-orders { float: right; width: 56%; }
+.col-jobs { float: left; width: 40%; }
+
+h2 {
+  font-size: 20px;
+  font-weight: bold;
+  color: #6b7482;
+  margin: 0 0 12px 0;
+  padding: 0;
+}
+h2 span.demo {
+  display: inline-block;
+  background: #f0e3bd;
+  color: #7a5c00;
+  font-size: 14px;
+  font-weight: bold;
+  padding: 3px 10px;
+  margin-right: 10px;
+  border-radius: 3px;
+}
+
+.orders {
+  background: #ffffff;
+  border: 1px solid #ddd6c8;
+}
+.order {
+  padding: 28px 20px;
+  border-bottom: 1px solid #ece7dc;
+}
+.order.last { border-bottom: 0; }
+.order .num {
+  float: right;
+  width: 92px;
+  font-size: 19px;
+  font-weight: bold;
+  color: #c9a227;
+  padding-top: 2px;
+}
+.order .what2 {
+  float: right;
+  width: 50%;
+  font-size: 22px;
+  line-height: 1.3;
+}
+.order .money {
+  float: left;
+  width: 22%;
+  text-align: left;
+  font-size: 22px;
+  font-weight: bold;
+}
+.order .when {
+  float: left;
+  width: 16%;
+  text-align: left;
+  font-size: 17px;
+  color: #6b7482;
+  padding-top: 5px;
+}
+
+.job {
+  display: block;
+  float: right;
+  width: 48%;
+  height: 178px;
+  margin: 0 0 14px 0;
+  padding: 0;
+  border: 2px dashed #c3bba8;
+  background: #ebe6da;
+  color: #8b8574;
+  font-family: Tahoma, Arial, sans-serif;
+  font-size: 25px;
+  font-weight: bold;
+  text-align: center;
+  border-radius: 6px;
+  cursor: default;
+}
+.job.off { float: left; }
+.job small {
+  display: block;
+  font-size: 15px;
+  font-weight: normal;
+  color: #9a9484;
+  margin-top: 10px;
+}
+
+.foot {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 16px 44px 20px 44px;
+  font-size: 16px;
+  color: #6b7482;
+  border-top: 1px solid #ddd6c8;
+}
+
+/* 1024x600 and other short or narrow screens */
+@media screen and (max-width: 1100px), screen and (max-height: 700px) {
+  .top { padding: 12px 26px 10px 26px; }
+  .clock { font-size: 72px; }
+  .headside { padding-top: 6px; width: 46%; }
+  .date { font-size: 22px; }
+  .tag { font-size: 14px; margin-top: 6px; }
+  .what { padding: 10px 26px; font-size: 17px; line-height: 1.4; }
+  .body { padding: 12px 26px 62px 26px; }
+  h2 { font-size: 17px; margin-bottom: 8px; }
+  h2 span.demo { font-size: 12px; padding: 2px 8px; }
+  .order { padding: 17px 14px; }
+  .order .num { font-size: 16px; width: 70px; }
+  .order .what2 { font-size: 18px; }
+  .order .money { font-size: 18px; }
+  .order .when { font-size: 14px; padding-top: 4px; }
+  .job { height: 150px; font-size: 20px; margin-bottom: 10px; border-width: 2px; }
+  .job small { font-size: 13px; margin-top: 6px; }
+  .foot { padding: 10px 26px 12px 26px; font-size: 13px; }
+}
+</style>
+</head>
+<body>
+<div class="page">
+
+  <div class="top">
+    <div class="clock" id="clock">--:--</div>
+    <div class="headside">
+      <div class="date" id="date">جاري التحميل</div>
+      <div class="tag">شاشة المكتب</div>
+    </div>
+    <div class="clear"></div>
+  </div>
+
+  <div class="what">
+    <b>دي صفحة تجربة على تابلت قديم.</b>
+    الساعة والطلبات والأزرار للشكل بس، ومفيش أي حاجة متوصلة أو بتتبعت.
+  </div>
+
+  <div class="body">
+    <div class="col-orders">
+      <h2>آخر ٣ أوردرات <span class="demo">بيانات تجربة</span></h2>
+      <div class="orders">
+        <div class="order">
+          <div class="num">1042</div>
+          <div class="what2">قهوتين سادة وكرواسون</div>
+          <div class="money">55 ج.م</div>
+          <div class="when">12:40</div>
+          <div class="clear"></div>
+        </div>
+        <div class="order">
+          <div class="num">1043</div>
+          <div class="what2">شاي بالنعناع وساندوتش فراخ</div>
+          <div class="money">75 ج.م</div>
+          <div class="when">12:55</div>
+          <div class="clear"></div>
+        </div>
+        <div class="order last">
+          <div class="num">1044</div>
+          <div class="what2">موهيتو وتشيز كيك</div>
+          <div class="money">90 ج.م</div>
+          <div class="when">13:05</div>
+          <div class="clear"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="col-jobs">
+      <h2>شغل النهاردة</h2>
+      <button class="job" type="button" disabled="disabled">أوردرات النهاردة<small>لسه مش متوصلة</small></button>
+      <button class="job off" type="button" disabled="disabled">التحصيل<small>لسه مش متوصلة</small></button>
+      <div class="clear"></div>
+      <button class="job" type="button" disabled="disabled">متابعة الشغل<small>لسه مش متوصلة</small></button>
+      <button class="job off" type="button" disabled="disabled">تقرير اليوم<small>لسه مش متوصلة</small></button>
+      <div class="clear"></div>
+    </div>
+    <div class="clear"></div>
+  </div>
+
+  <div class="foot">
+    نسخة تجربة للشكل بس. مفيش تسجيل دخول، ومفيش أي بيانات حقيقية على الصفحة.
+  </div>
+
+</div>
+
+<script type="text/javascript">
+(function () {
+  var days = ['الأحد', 'الاثنين', 'الثلاثاء', 'الأربعاء', 'الخميس', 'الجمعة', 'السبت'];
+  var months = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو',
+                'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  function pad(n) {
+    return n < 10 ? '0' + n : '' + n;
+  }
+
+  function setText(el, txt) {
+    if (!el) { return; }
+    if (typeof el.textContent !== 'undefined') {
+      el.textContent = txt;
+    } else {
+      el.innerText = txt;
+    }
+  }
+
+  function tick() {
+    var d = new Date();
+    var h = d.getHours();
+
+    setText(document.getElementById('clock'), pad(h) + ':' + pad(d.getMinutes()));
+    setText(document.getElementById('date'),
+      days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()] + ' ' + d.getFullYear());
+  }
+
+  tick();
+  setInterval(tick, 15000);
+})();
+</script>
+</body>
+</html>
